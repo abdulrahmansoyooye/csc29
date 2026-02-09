@@ -1,26 +1,121 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
   --font-mono: var(--font-geist-mono);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  
+  --color-brand: var(--brand);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.1 0 0);
+  --card: oklch(0.98 0 0);
+  --card-foreground: oklch(0.1 0 0);
+  --primary: oklch(0.55 0.2 250); /* Vibrant blue in oklch */
+  --primary-foreground: oklch(1 0 0);
+  --muted: oklch(0.96 0 0);
+  --muted-foreground: oklch(0.45 0.1 250);
+  --accent: oklch(0.92 0.05 250);
+  --accent-foreground: oklch(0.1 0 0);
+  --border: oklch(0.9 0 0);
+  --ring: oklch(0.55 0.2 250);
+  --radius: 0.75rem;
+  --brand: oklch(0.55 0.2 250);
+}
+
+.dark {
+  --background: oklch(0.08 0 0); /* Near black */
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.12 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.65 0.18 250); /* Bright cyan/blue */
+  --primary-foreground: oklch(0.08 0 0);
+  --muted: oklch(0.18 0.02 250);
+  --muted-foreground: oklch(0.7 0.05 250);
+  --accent: oklch(0.25 0.08 250);
+  --accent-foreground: oklch(0.98 0 0);
+  --border: oklch(0.2 0.02 250);
+  --ring: oklch(0.65 0.18 250);
+  --brand: oklch(0.65 0.18 250);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground;
+    font-feature-settings: 'ss01', 'ss02', 'cv01', 'cv11';
+  }
+  h1, h2, h3, h4, .text-display {
+    @apply font-display tracking-tight font-bold;
+    letter-spacing: -0.04em;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .surface {
+    @apply bg-card/40 backdrop-blur-sm border border-border/40 text-card-foreground;
+  }
+  
+  .surface-elevated {
+    @apply bg-card border border-border/60 shadow-[0_8px_30px_rgb(0,0,0,0.12)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.3)] transition-all duration-300;
+  }
+
+  .glass {
+    @apply bg-background/60 backdrop-blur-xl border border-border/50 shadow-xl;
+  }
+
+  .glow {
+    @apply relative after:absolute after:inset-0 after:z-[-1] after:bg-primary/20 after:blur-2xl after:opacity-0 hover:after:opacity-100 transition-all;
+  }
+
+  .animate-in {
+    animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .input-field {
+    @apply h-11 px-4 bg-muted/40 border border-border/40 rounded-xl focus:bg-background focus:border-primary/50 transition-all focus:ring-4 focus:ring-primary/10 outline-none;
+  }
+
+  .btn-primary {
+    @apply h-11 px-8 bg-primary text-primary-foreground font-semibold rounded-xl hover:shadow-[0_0_20px_rgba(var(--primary-rgb),0.3)] active:scale-[0.97] transition-all;
+  }
 }
